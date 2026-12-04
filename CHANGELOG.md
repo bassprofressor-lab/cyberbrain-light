@@ -12,6 +12,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+- **Built on Cyberbrain core 0.13.0, index schema 8.** A store the full Cyberbrain 0.13.0 has
+  touched opens, and an older index (schema 5 to 7) is migrated to 8 on open. After that,
+  Light 0.2.5 and Cyberbrain up to 0.12.3 refuse the index; to go back, delete
+  `cyberbrain.db` and run a full scan with the older build.
+- **Sources on a note are kept.** Cyberbrain 0.13.0 can record what a note rests on
+  (`evidence`) and when that was checked (`evidence_checked`). Light does not set them, and an
+  edit with `cbl write` keeps them as they are.
+- jiff 1.0.
+
 ## [0.2.5] - 2026-11-20
 
 - **Release binaries get a build provenance attestation.** The checksum file is made in the

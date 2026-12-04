@@ -721,6 +721,13 @@ impl App {
                 .as_ref()
                 .map(|n| n.front.anchors.clone())
                 .unwrap_or_default(),
+            // Recorded by the full Cyberbrain (0.13.0 on, `write --evidence`): what the note
+            // rests on and when that was last looked at. Light keeps both as they are.
+            evidence: existing
+                .as_ref()
+                .map(|n| n.front.evidence.clone())
+                .unwrap_or_default(),
+            evidence_checked: existing.as_ref().and_then(|n| n.front.evidence_checked),
         };
         let note = Note {
             front,

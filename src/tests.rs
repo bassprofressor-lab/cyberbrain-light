@@ -1337,14 +1337,16 @@ fn schema_of(root: &Path) -> u32 {
     .unwrap()
 }
 
-/// Takes a Light index (schema 7 since 0.2.3) back to what Cyberbrain 0.10.1 to 0.10.5 and
-/// Light 0.2.2 leave behind: schema 6, without the anchor tables.
+/// Takes a Light index (schema 8 since 0.2.6) back to what Cyberbrain 0.10.1 to 0.10.5 and
+/// Light 0.2.2 leave behind: schema 6, without the anchor tables and the evidence columns.
 fn back_to_schema_6(root: &Path) {
-    assert_eq!(schema_of(root), 7);
+    assert_eq!(schema_of(root), 8);
     sql(
         root,
         "DROP TABLE anchors;
          DROP TABLE anchor_files;
+         ALTER TABLE notes DROP COLUMN evidence;
+         ALTER TABLE notes DROP COLUMN evidence_checked;
          UPDATE meta SET value = '6' WHERE key = 'schema_version';",
     );
 }
@@ -1363,7 +1365,7 @@ fn a_store_cyberbrain_0_10_wrote_opens() {
     let app = App::open(&root).expect("a schema 6 index opens");
     assert_eq!(
         app.index.stats().unwrap().schema_version,
-        7,
+        8,
         "migrated on open"
     );
     let hits = app.recall("postgres", 5, None).unwrap().hits;
@@ -1386,7 +1388,7 @@ fn a_schema_5_index_is_migrated_and_keeps_its_notes() {
     );
     assert_eq!(schema_of(&root), 5);
     let app = App::open(&root).unwrap();
-    assert_eq!(schema_of(&root), 7, "migrated on open");
+    assert_eq!(schema_of(&root), 8, "migrated on open");
     assert_eq!(app.recall("postgres", 5, None).unwrap().hits.len(), 1);
 }
 
@@ -1893,7 +1895,11 @@ fn a_store_cyberbrain_0_10_7_wrote_opens_and_its_anchored_notes_are_found() {
     let report = app.scan(true).expect("a full scan reads every note");
     assert!(report.skipped.is_empty(), "{:?}", report.skipped);
     assert_eq!(report.stats.unwrap().notes, 3);
-    assert_eq!(schema_of(&root), 7, "and the index stays at 7");
+    assert_eq!(
+        schema_of(&root),
+        8,
+        "and the index is migrated to 8, as Cyberbrain 0.13.0 does"
+    );
     assert_eq!(app.recall("zebrafisch", 5, None).unwrap().hits.len(), 1);
 }
 

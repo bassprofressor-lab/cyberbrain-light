@@ -24,12 +24,12 @@ clap = { version = "4.6.6", features = ["derive", "env"] }
 # core 0.10.7, which added a required field to the public `Frontmatter` in a patch release,
 # and the build broke for everyone. A new core comes in by raising this pin together with
 # the code and the index schema Light reads, never by itself.
-cyberbrain-core = "=0.10.7"
-cyberbrain-index = "=0.10.7"
+cyberbrain-core = "=0.13.0"
+cyberbrain-index = "=0.13.0"
 # The matcher behind `.cyberbrainignore`, already in the tree through cyberbrain-core: `cbl
 # write` asks it whether a name would be hidden (L11, 2026-11-19).
 ignore = "0.4.33"
-jiff = { version = "0.2.35", features = ["serde"] }
+jiff = { version = "1.0", features = ["serde"] }
 serde = { version = "1.0.229", features = ["derive"] }
 # `preserve_order`: `cbl install` rewrites a settings.json that belongs to the user, and
 # keeps its keys where the user put them.
